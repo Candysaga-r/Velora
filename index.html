@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Velora — Diamond Babe Upgrade</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#4a0b1d; --wine-2:#5e1226; --wine-deep:#350814;
+  --gold:#c9a24a; --gold-soft:#e3c987; --cream:#f8f2e6; --ink:#2a0c14; --muted:#7a6a62; --line:#e4d8bf;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--wine-deep);color:var(--cream);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:440px;margin:0 auto;padding:28px 18px 40px}
+header{text-align:center;margin-bottom:26px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:30px;letter-spacing:.22em;color:var(--gold-soft)}
+.logo svg{width:22px;height:22px}
+.eyebrow{margin:10px 0 0;font-size:11px;letter-spacing:.28em;color:var(--gold);font-weight:500}
+.rule{height:1px;background:rgba(201,162,74,.35);margin:18px auto 0;width:64px}
+
+.summary{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border:1px solid rgba(201,162,74,.4);border-radius:10px;background:var(--wine)}
+.summary .plan{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600;color:var(--cream)}
+.summary .type{font-size:10.5px;letter-spacing:.2em;color:var(--gold);margin-top:2px}
+.summary .price{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;font-weight:700;color:var(--gold-soft)}
+
+.card{margin-top:18px;background:var(--cream);color:var(--ink);border-radius:12px;padding:22px 20px;border-top:3px solid var(--gold);transition:opacity .3s}
+.card h2{margin:0 0 14px;font-size:11px;letter-spacing:.24em;color:var(--wine-2);font-weight:600}
+.row{padding:11px 0;border-bottom:1px solid var(--line)}
+.row small{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.row span{font-size:16px;font-weight:500}
+.acct{padding:16px 0 4px}
+.acct small{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.num{font-family:"Cormorant Garamond",Georgia,serif;font-size:42px;font-weight:700;letter-spacing:.08em;color:var(--wine);line-height:1.15;margin:4px 0 14px;word-break:break-all}
+button{font:inherit;cursor:pointer;border:0;transition:background .2s,color .2s,opacity .2s}
+.copy{width:100%;padding:14px;border-radius:8px;background:var(--wine);color:var(--gold-soft);font-weight:600;font-size:13px;letter-spacing:.16em}
+.copy:hover{background:var(--wine-2)}
+.copy.done{background:#2f5a3a;color:#fff}
+
+.info{margin:22px 4px 0;padding:0;list-style:none;font-size:14px;color:#e9dfcf}
+.info li{display:flex;gap:10px;padding:5px 0}
+.info li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;background:var(--gold);transform:rotate(45deg)}
+.info b{color:var(--gold-soft);font-weight:600}
+
+.timer{margin-top:24px;text-align:center;padding:16px;border:1px solid rgba(201,162,74,.3);border-radius:10px}
+.timer .lbl{font-size:10.5px;letter-spacing:.24em;color:var(--gold)}
+.clock{font-family:"Cormorant Garamond",Georgia,serif;font-size:54px;font-weight:700;color:var(--cream);line-height:1.1;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--gold-soft)}
+.units{display:flex;justify-content:center;gap:58px;font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:-2px}
+
+.confirm{width:100%;margin-top:18px;padding:17px;border-radius:8px;background:var(--gold);color:var(--wine-deep);font-weight:600;font-size:14px;letter-spacing:.16em}
+.confirm:hover{background:var(--gold-soft)}
+.confirm:disabled{opacity:.4;cursor:not-allowed}
+
+.panel{margin-top:14px;padding:18px;border-radius:10px;background:var(--cream);color:var(--ink);display:none}
+.panel.show{display:block}
+.panel label{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.panel input[type=text]{width:100%;padding:13px;border:1px solid var(--line);border-radius:7px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.panel input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.panel input[type=file]{width:100%;font-size:13px;margin-bottom:14px;color:var(--muted)}
+.panel .gap{height:14px}
+.submit{width:100%;padding:14px;border-radius:8px;background:var(--wine);color:var(--gold-soft);font-weight:600;font-size:13px;letter-spacing:.16em}
+.err{color:#9b1c1c;font-size:13px;margin:8px 0 0;min-height:1em}
+.ok{text-align:center;padding:6px 0}
+.ok h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;margin:0 0 6px;color:var(--wine)}
+.ok p{margin:0;font-size:14px;color:var(--muted)}
+
+.expired{display:none;margin-top:18px;text-align:center;padding:24px 18px;border:1px solid var(--gold);border-radius:10px;background:var(--wine)}
+.expired h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;margin:0 0 6px;color:var(--gold-soft)}
+.expired p{margin:0 0 16px;font-size:14px;color:#e9dfcf}
+.restart{padding:13px 26px;border-radius:8px;background:var(--gold);color:var(--wine-deep);font-weight:600;font-size:13px;letter-spacing:.14em}
+body.is-expired .expired{display:block}
+body.is-expired .card,body.is-expired .info{opacity:.35;pointer-events:none}
+body.is-expired .timer,body.is-expired .confirm,body.is-expired .panel{display:none}
+.foot{margin-top:26px;text-align:center;font-size:11px;color:#a8958a;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c9a24a" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 9v12" /></svg>
+      VELORA
+    </div>
+    <p class="eyebrow">DIAMOND BABE UPGRADE</p>
+    <div class="rule"></div>
+  </header>
+
+  <section class="summary" aria-label="Payment summary">
+    <div>
+      <div class="plan">Diamond Babe</div>
+      <div class="type">ONE TIME PAYMENT</div>
+    </div>
+    <div class="price">₦9,900</div>
+  </section>
+
+  <section class="card" aria-label="Account details">
+    <h2>TRANSFER TO THIS ACCOUNT</h2>
+    <div class="row"><small>Bank Name</small><span>Stanbic IBTC Bank</span></div>
+    <div class="row"><small>Account Name</small><span>Omnipay-zenretjerry</span></div>
+    <div class="acct">
+      <small>Account Number</small>
+      <div class="num" id="acctNum">5272460270</div>
+      <button class="copy" id="copyBtn" type="button">COPY ACCOUNT NUMBER</button>
+    </div>
+  </section>
+
+  <ul class="info">
+    <li><span>Transfer exactly <b>₦9,900</b> to the account displayed above.</span></li>
+    <li><span>After payment, keep your transaction receipt for verification.</span></li>
+  </ul>
+
+  <section class="timer" aria-live="off">
+    <div class="lbl">SESSION EXPIRES IN</div>
+    <div class="clock" id="clock">05:00</div>
+    <div class="units"><span>MINUTES</span><span>SECONDS</span></div>
+  </section>
+
+  <button class="confirm" id="confirmBtn" type="button">I HAVE MADE PAYMENT</button>
+
+  <section class="panel" id="panel">
+    <div id="formBox">
+      <label for="ref">Payment reference / sender name</label>
+      <input type="text" id="ref" placeholder="e.g. transaction ID or name on transfer" autocomplete="off">
+      <div class="gap"></div>
+      <label for="receipt">Receipt (optional)</label>
+      <input type="file" id="receipt" accept="image/*,.pdf">
+      <button class="submit" id="submitBtn" type="button">SUBMIT FOR VERIFICATION</button>
+      <p class="err" id="err" role="alert"></p>
+    </div>
+    <div class="ok" id="okBox" style="display:none">
+      <h3>Submitted for verification</h3>
+      <p>Your payment has not been confirmed yet. Your upgrade will be activated once the transfer is verified.</p>
+    </div>
+  </section>
+
+  <section class="expired" role="alert">
+    <h3>Session Expired</h3>
+    <p>This payment session has ended. Start a new session to view the account details again.</p>
+    <button class="restart" id="restartBtn" type="button">RESTART PAYMENT SESSION</button>
+  </section>
+
+  <div class="foot">VELORA · SECURE UPGRADE PORTAL</div>
+</div>
+
+<script>
+(function(){
+  var TOTAL = 300, left = TOTAL, tick = null;
+  var clock = document.getElementById('clock');
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+
+  function render(){
+    clock.textContent = pad(Math.floor(left/60)) + ':' + pad(left%60);
+    clock.className = 'clock' + (left <= 60 ? ' low' : '');
+  }
+  function start(){
+    clearInterval(tick);
+    left = TOTAL; render();
+    document.body.classList.remove('is-expired');
+    tick = setInterval(function(){
+      left--; render();
+      if(left <= 0){ clearInterval(tick); document.body.classList.add('is-expired'); }
+    }, 1000);
+  }
+
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var num = document.getElementById('acctNum').textContent.trim();
+    function done(){
+      copyBtn.textContent = 'COPIED ✓'; copyBtn.classList.add('done');
+      setTimeout(function(){ copyBtn.textContent = 'COPY ACCOUNT NUMBER'; copyBtn.classList.remove('done'); }, 2000);
+    }
+    function fallback(){
+      var t = document.createElement('textarea');
+      t.value = num; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(t);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(num).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  var panel = document.getElementById('panel');
+  document.getElementById('confirmBtn').addEventListener('click', function(){
+    panel.classList.add('show');
+    panel.scrollIntoView({behavior:'smooth', block:'center'});
+    document.getElementById('ref').focus({preventScroll:true});
+  });
+
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    var ref = document.getElementById('ref').value.trim();
+    var file = document.getElementById('receipt').files[0];
+    var err = document.getElementById('err');
+    if(!ref && !file){ err.textContent = 'Enter a payment reference or attach your receipt.'; return; }
+    err.textContent = '';
+    /* Hook point: send {ref, file} to your backend / form service here. */
+    document.getElementById('formBox').style.display = 'none';
+    document.getElementById('okBox').style.display = 'block';
+  });
+
+  document.getElementById('restartBtn').addEventListener('click', function(){
+    panel.classList.remove('show');
+    document.getElementById('formBox').style.display = 'block';
+    document.getElementById('okBox').style.display = 'none';
+    document.getElementById('ref').value = '';
+    start();
+  });
+
+  start();
+})();
+</script>
+</body>
+</html>
